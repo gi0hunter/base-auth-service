@@ -1,0 +1,23 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:authdb;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+app:
+  auth:
+    issuer: base-auth-service-test
+    access-token-secret: dGVzdC1hY2Nlc3MtdG9rZW4tc2VjcmV0LXdoaWNoLW11c3QtYmUtYXQtbGVhc3QtMzItYnl0ZXM=
+    refresh-token-secret: dGVzdC1yZWZyZXNoLXRva2VuLXNlY3JldC13aGljaC1tdXN0LWJlLWF0LWxlYXN0LTMyLWJ5dGVz
+    access-token-minutes: 15
+    refresh-token-days: 7

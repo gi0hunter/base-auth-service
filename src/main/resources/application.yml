@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: base-auth-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/base_auth
+    username: postgres
+    password: postgres
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+  data:
+    redis:
+      host: localhost
+      port: 6379
+  jackson:
+    default-property-inclusion: non_null
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+app:
+  auth:
+    issuer: base-auth-service
+    access-token-secret: bXktc3VwZXItc2VjdXJlLWFjY2Vzcy10b2tlbi1zZWNyZXQtZm9yLWRldi1vbmx5LTEyMzQ1Njc4OTA=
+    refresh-token-secret: bXktc3VwZXItc2VjdXJlLXJlZnJlc2gtdG9rZW4tc2VjcmV0LWZvci1kZXYtb25seS0xMjM0NTY3ODkw
+    access-token-minutes: 15
+    refresh-token-days: 7
